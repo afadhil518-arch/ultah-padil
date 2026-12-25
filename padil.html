@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #2b0018, #740039, #e75480);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* PASSWORD */
+#lockscreen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #260014, #a00050);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.login {
+    background: rgba(255,255,255,0.12);
+    padding: 35px 25px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 370px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 30px #ff69a4;
+}
+
+.login h1 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.login p {
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 13px;
+    width: 100%;
+    border: none;
+    border-radius: 25px;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+button {
+    padding: 12px 25px;
+    margin-top: 15px;
+    background: #ff4f91;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff80ae;
+    transform: scale(1.05);
+}
+
+#error {
+    color: #ffd3e3;
+    margin-top: 12px;
+}
+
+/* CONTENT */
+#main {
+    display: none;
+    padding: 35px 18px;
+    animation: fadeIn 2s;
+}
+
+h1 {
+    font-size: 38px;
+    color: #ffd1e2;
+    text-shadow: 0 0 15px #ff4f91;
+}
+
+.subtitle {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.heart {
+    font-size: 55px;
+    margin: 20px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.2); }
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* FOTO */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 15px;
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 3px solid #ffb6d0;
+    box-shadow: 0 0 15px #ff4f91;
+    transition: 0.4s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+h2 {
+    color: #ffd1e2;
+    margin-top: 40px;
+    margin-bottom: 15px;
+}
+
+/* SURAT */
+.letter {
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid #ffb6d0;
+    border-radius: 20px;
+    line-height: 1.8;
+    display: none;
+    text-align: left;
+    animation: fadeIn 1s;
+}
+
+footer {
+    margin: 45px 0 20px;
+    color: #ffd1e2;
+}
+
+/* ANIMASI HATI */
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 6s linear forwards;
+    pointer-events: none;
+    z-index: 999;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="lockscreen">
+    <div class="login">
+        <div class="heart">❤️</div>
+        <h1>Hi, My Love!</h1>
+        <p>Ada kejutan kecil buat kamu 🥺</p>
+        <p>Masukkan password rahasia kita</p>
+
+        <input type="password" id="password"
+        placeholder="Masukkan password...">
+
+        <button onclick="unlock()">Buka Kejutan ❤️</button>
+        <p id="error"></p>
+    </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<div id="main">
+
+    <div class="heart">💗</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <h2 id="nama">My Beautiful Girl ❤️</h2>
+
+    <p class="subtitle">
+        Hari ini adalah hari spesial untuk seseorang
+        yang sangat berarti dalam hidupku.
+    </p>
+
+    <h2>Our Beautiful Memories 📸</h2>
+
+    <div class="gallery">
+        <img src="foto1.jpg" alt="Kenangan 1">
+        <img src="foto2.jpg" alt="Kenangan 2">
+        <img src="foto3.jpg" alt="Kenangan 3">
+        <img src="foto4.jpg" alt="Kenangan 4">
+    </div>
+
+    <h2>A Little Letter For You 💌</h2>
+
+    <p> Ada sesuatu yang ingin aku sampaikan...</p>
+
+    <button onclick="openLetter()">
+        Buka Surat Cinta 💕
+    </button>
+
+    <div class="letter" id="letter">
+        <h2>To My Favorite Person ❤️</h2>
+
+        Sayangku,
+
+        bila birthday 
+for the girl i love
+today it’s your birthday!!! i wanna say happy birthday sayang, selamat bertambah umur, i just wanna say thank you for so many things. thank you for loving me, thank you for changing me for the better, and thank you for always being there for me, through everything.
+
+ I honestly appreciate you more than words can say, i’m so proud of you truly and grateful for everything you do, You’re the reason for my smile and the tears of joy in my eyes, there’s no one like you.
+
+i hope you get everything you’ve been wishing for, all the happiness you deserve, and so many reasons to smile every single day.
+
+once again, happy birthday to the best girlfriend i could ever ask for, i love you so much✨😺🫰🏻
+
+        I LOVE YOU SO MUCH! ❤️
+
+        <h2>Forever Yours 💗</h2>
+    </div>
+
+    <h2>Once Again...</h2>
+    <h1>HAPPY BIRTHDAY, LOVE! 🎂</h1>
+
+    <p class="subtitle">
+        Semoga kita bisa menciptakan lebih banyak
+        kenangan indah bersama. ❤️
+    </p>
+
+    <footer>
+        Made with ❤️ just for you.
+    </footer>
+
+</div>
+
+<script>
+
+// GANTI PASSWORD DI SINI
+const secretPassword = "261205";
+
+function unlock() {
+    const password = document.getElementById("password").value;
+
+    if (password === secretPassword) {
+        document.getElementById("lockscreen").style.display = "none";
+        document.getElementById("main").style.display = "block";
+
+        document.getElementById("musicButton").style.display = "block";
+
+        const music = document.getElementById("backsound");
+
+        music.play().catch(() => {
+            document.getElementById("musicButton").innerHTML =
+            "🎵 Putar Musik";
+        });
+
+    } else {
+        document.getElementById("error").innerText =
+        "Password salah, coba lagi ya sayang 🥺";
+    }
+}
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+
+    if (letter.style.display === "block") {
+        letter.style.display = "none";
+    } else {
+        letter.style.display = "block";
+    }
+}
+
+// ENTER UNTUK MEMBUKA PASSWORD
+document.getElementById("password")
+.addEventListener("keypress", function(event) {
+    if (event.key === "Enter") {
+        unlock();
+    }
+});
+
+// ANIMASI HATI
+setInterval(function() {
+    const heart = document.createElement("div");
+
+    heart.className = "floating-heart";
+    heart.innerHTML = ["❤️","💗","💕","💖","💘"][
+        Math.floor(Math.random() * 5)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}, 500);
+
+</script>
+
+<!-- BACKSOUND MUSIK -->
+<audio id="backsound" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<!-- TOMBOL MUSIK -->
+<button id="musicButton"
+onclick="toggleMusic()"
+style="display:none; position:fixed; bottom:20px; right:20px; z-index:1001;">
+    🎵 Matikan Musik
+</button>
+
+</body>
+</html>
